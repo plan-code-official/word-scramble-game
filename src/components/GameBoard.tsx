@@ -7,6 +7,7 @@ import WelcomeScreen from './WelcomeScreen';
 import ErrorScreen from './ErrorScreen';
 import Celebration from '../Celebration/CelebrationWrapper';
 import ResultsPanel from '../ResultsPanel/ResultsPanel';
+import { preloadCoreAssets, preloadQuestionAssets } from '../utils/preloadAssets';
 import './GameBoard.css';
 
 const GameBoard: React.FC = () => {
@@ -25,6 +26,16 @@ const GameBoard: React.FC = () => {
     loadDemoMode,
     retryInit,
   } = useGameLogic();
+
+  useEffect(() => {
+    preloadCoreAssets();
+  }, []);
+
+  useEffect(() => {
+    if (state.words.length > 0) {
+      preloadQuestionAssets(state.words);
+    }
+  }, [state.words]);
 
   useEffect(() => {
     if (state.isLoading) {
