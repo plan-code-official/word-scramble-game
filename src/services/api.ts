@@ -15,7 +15,7 @@ let latestToken: string | null = null;
 
 const refreshAccessToken = async (): Promise<string | null> => {
   try {
-    let refreshRes = await fetch(`${BASE_URL}/student/refresh`, {
+    let refreshRes = await fetch(`${BASE_URL}/child/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -84,7 +84,7 @@ const apiFetch = async (url: string, options: RequestInit = {}, initialToken: st
 };
 
 export async function fetchQuestions(token: string, lessonId: string): Promise<ApiQuestion[]> {
-  const response = await apiFetch(`${BASE_URL}/student/games/${GAME_ID}/questions?lessonId=${encodeURIComponent(lessonId)}`, {
+  const response = await apiFetch(`${BASE_URL}/child/games/${GAME_ID}/questions?lessonId=${encodeURIComponent(lessonId)}`, {
     method: 'GET',
   }, token);
 
@@ -102,7 +102,7 @@ export async function fetchQuestions(token: string, lessonId: string): Promise<A
 }
 
 export async function startSession(token: string, lessonId: string): Promise<string> {
-  const response = await apiFetch(`${BASE_URL}/student/games/${GAME_ID}/sessions?lessonId=${encodeURIComponent(lessonId)}`, {
+  const response = await apiFetch(`${BASE_URL}/child/games/${GAME_ID}/sessions?lessonId=${encodeURIComponent(lessonId)}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -151,7 +151,7 @@ export async function submitAnswers(
     answers: payload,
   };
 
-  const response = await apiFetch(`${BASE_URL}/student/games/sessions/${sessionId}/submit-answers`, {
+  const response = await apiFetch(`${BASE_URL}/child/games/sessions/${sessionId}/submit-answers`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -172,7 +172,7 @@ export async function completeSession(token: string, sessionId: string): Promise
     throw new Error('معرف الجلسة مفقود');
   }
 
-  const response = await apiFetch(`${BASE_URL}/student/games/sessions/${sessionId}/complete`, {
+  const response = await apiFetch(`${BASE_URL}/child/games/sessions/${sessionId}/complete`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
